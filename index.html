@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototipo académico para la gestión de ingresos de perros y gatos en un albergue.">
+  <title>Huellitas | Gestión del albergue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" data-view="dashboard" aria-label="Huellitas, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">♥</span>
+        <span><strong>Huellitas</strong><small>Gestión del albergue</small></span>
+      </a>
+
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav class="navigation">
+        <button class="nav-item active" type="button" data-view="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">⌂</span> Inicio
+        </button>
+        <button class="nav-item" type="button" data-view="register">
+          <span class="nav-icon" aria-hidden="true">＋</span> Registrar ingreso
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <strong>Un lugar seguro</strong>
+        <p>Cada registro ayuda a cuidar mejor a nuestros animales.</p>
+      </div>
+      <div class="sidebar-footer">Prototipo académico · 2026</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ALBERGUE DE PERROS Y GATOS</p>
+          <h1 id="page-title">Panel de gestión</h1>
+        </div>
+        <div class="user-chip" aria-label="Usuario de demostración">
+          <span class="avatar" aria-hidden="true">A</span>
+          <span><strong>Administrador</strong><small>Cuenta de prueba</small></span>
+        </div>
+      </header>
+
+      <!-- PANTALLA 1: INICIO -->
+      <section class="view active" id="view-dashboard" aria-labelledby="welcome-title">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <p class="eyebrow light">RESUMEN GENERAL</p>
+            <h2 id="welcome-title">¡Hola! Bienvenido al albergue.</h2>
+            <p>Organiza los ingresos y consulta de un vistazo la información de los animales que están bajo nuestro cuidado.</p>
+            <button class="button button-light" type="button" data-view="register">＋ Registrar un ingreso</button>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><span>🐾</span></div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">DATOS DEL ALBERGUE</p><h2>Resumen de animales</h2></div>
+          <span class="demo-tag">Datos de ejemplo</span>
+        </div>
+        <div class="stats-grid" aria-label="Resumen de animales registrados">
+          <article class="stat-card">
+            <span class="stat-icon lavender" aria-hidden="true">🐾</span>
+            <div><p>Total alojados</p><strong id="total-count">24</strong><small>Animales registrados</small></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon peach" aria-hidden="true">🐶</span>
+            <div><p>Perros</p><strong id="dog-count">15</strong><small>En el albergue</small></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon mint" aria-hidden="true">🐱</span>
+            <div><p>Gatos</p><strong id="cat-count">9</strong><small>En el albergue</small></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon yellow" aria-hidden="true">♡</span>
+            <div><p>En adopción</p><strong>6</strong><small>Dato ilustrativo</small></div>
+          </article>
+        </div>
+
+        <section class="table-card" aria-labelledby="recent-title">
+          <div class="table-heading">
+            <div><p class="eyebrow">SEGUIMIENTO</p><h2 id="recent-title">Ingresos recientes</h2></div>
+            <button class="text-button" type="button" data-view="register">Registrar animal <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Animal</th><th>Especie</th><th>Fecha de ingreso</th><th>Estado</th></tr></thead>
+              <tbody id="recent-animals">
+                <tr><td><span class="animal-cell"><span class="animal-avatar dog">🐶</span><span><strong>Max</strong><small>ALB-0021</small></span></span></td><td>Perro</td><td>18/11/2026</td><td><span class="status status-green">Estable</span></td></tr>
+                <tr><td><span class="animal-cell"><span class="animal-avatar cat">🐱</span><span><strong>Michi</strong><small>ALB-0022</small></span></span></td><td>Gato</td><td>20/11/2026</td><td><span class="status status-amber">En observación</span></td></tr>
+                <tr><td><span class="animal-cell"><span class="animal-avatar dog">🐶</span><span><strong>Luna</strong><small>ALB-0023</small></span></span></td><td>Perro</td><td>25/11/2026</td><td><span class="status status-green">Estable</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">Los nombres y cifras de esta pantalla son ficticios y se utilizan únicamente para demostrar el prototipo.</p>
+        </section>
+      </section>
+
+      <!-- PANTALLA 2: FORMULARIO DE REGISTRO -->
+      <section class="view" id="view-register" aria-labelledby="register-title" hidden>
+        <div class="page-intro">
+          <button class="back-link" type="button" data-view="dashboard">← Volver al inicio</button>
+          <p class="eyebrow">NUEVO REGISTRO</p>
+          <h2 id="register-title">Registrar ingreso de un animal</h2>
+          <p>Completa la información básica del perro o gato que llega al albergue. Los campos marcados con <span class="required">*</span> son obligatorios.</p>
+        </div>
+
+        <form class="form-card" id="animal-form" novalidate>
+          <div class="form-section-title"><span class="step-number">1</span><div><h3>Información del animal</h3><p>Datos para identificarlo dentro del albergue.</p></div></div>
+          <div class="form-grid">
+            <div class="field full-width">
+              <label for="animal-name">Nombre del animal <span class="required">*</span></label>
+              <input id="animal-name" name="animalName" type="text" maxlength="40" placeholder="Ej. Luna o Sin nombre" required aria-describedby="name-help name-error">
+              <small class="field-help" id="name-help">Si todavía no tiene nombre, puedes escribir “Sin nombre”.</small>
+              <small class="field-error" id="name-error"></small>
+            </div>
+            <div class="field">
+              <label for="species">Especie <span class="required">*</span></label>
+              <select id="species" name="species" required>
+                <option value="">Selecciona una opción</option>
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+              </select>
+              <small class="field-error" id="species-error"></small>
+            </div>
+            <div class="field">
+              <label for="sex">Sexo</label>
+              <select id="sex" name="sex">
+                <option value="No identificado">No identificado</option>
+                <option value="Hembra">Hembra</option>
+                <option value="Macho">Macho</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="age">Edad aproximada</label>
+              <input id="age" name="age" type="text" maxlength="25" placeholder="Ej. 2 años o cachorro">
+            </div>
+            <div class="field">
+              <label for="entry-date">Fecha de ingreso <span class="required">*</span></label>
+              <input id="entry-date" name="entryDate" type="date" required>
+              <small class="field-error" id="date-error"></small>
+            </div>
+          </div>
+
+          <div class="form-divider"></div>
+          <div class="form-section-title"><span class="step-number">2</span><div><h3>Estado al llegar</h3><p>Registra cómo se encuentra al momento de su recepción.</p></div></div>
+          <div class="form-grid">
+            <div class="field full-width">
+              <label for="health">Estado de salud <span class="required">*</span></label>
+              <select id="health" name="health" required>
+                <option value="">Selecciona el estado</option>
+                <option value="Estable">Estable</option>
+                <option value="En observación">En observación</option>
+                <option value="Requiere atención veterinaria">Requiere atención veterinaria</option>
+              </select>
+              <small class="field-error" id="health-error"></small>
+            </div>
+            <div class="field full-width">
+              <label for="notes">Observaciones</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Describe brevemente dónde fue encontrado o algún detalle importante (opcional)."></textarea>
+              <small class="field-help">No incluyas datos personales sensibles en este prototipo.</small>
+            </div>
+          </div>
+          <div class="form-alert" id="form-alert" role="alert" hidden>Revisa los campos señalados para continuar.</div>
+          <div class="form-actions">
+            <button class="button button-outline" type="button" data-view="dashboard">Cancelar</button>
+            <button class="button button-primary" type="submit">Guardar registro <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PANTALLA 3: CONFIRMACIÓN -->
+      <section class="view" id="view-confirmation" aria-labelledby="confirmation-title" hidden>
+        <div class="confirmation-card">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <p class="eyebrow">REGISTRO COMPLETADO</p>
+          <h2 id="confirmation-title">¡Ingreso registrado!</h2>
+          <p class="confirmation-lead" id="confirmation-message">La información del animal se guardó correctamente en este navegador.</p>
+          <div class="record-id"><span>Código de registro</span><strong id="record-code">ALB-0025</strong></div>
+          <div class="summary-box">
+            <h3>Resumen del ingreso</h3>
+            <dl>
+              <div><dt>Nombre</dt><dd id="summary-name">—</dd></div>
+              <div><dt>Especie</dt><dd id="summary-species">—</dd></div>
+              <div><dt>Sexo</dt><dd id="summary-sex">—</dd></div>
+              <div><dt>Edad aproximada</dt><dd id="summary-age">—</dd></div>
+              <div><dt>Fecha de ingreso</dt><dd id="summary-date">—</dd></div>
+              <div><dt>Estado de salud</dt><dd id="summary-health">—</dd></div>
+              <div class="notes-row"><dt>Observaciones</dt><dd id="summary-notes">Sin observaciones</dd></div>
+            </dl>
+          </div>
+          <div class="confirmation-actions">
+            <button class="button button-primary" type="button" data-view="dashboard">Volver al inicio</button>
+            <button class="button button-outline" type="button" data-view="register">Registrar otro animal</button>
+          </div>
+          <p class="local-note">Este es un prototipo de demostración. El registro se conserva solamente en el navegador utilizado.</p>
+        </div>
+      </section>
+
+      <footer class="main-footer">Huellitas · Prototipo de gestión para albergue · Información de demostración</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
