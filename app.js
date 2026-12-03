@@ -30,7 +30,7 @@ function saveAnimal(animal) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(animals));
     return true;
   } catch (error) {
-    console.error('No fue posible guardar el registro local.', error);
+    console.error('No fue posible guardar el registro local...', error);
     return false;
   }
 }
