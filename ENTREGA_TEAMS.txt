@@ -14,4 +14,4 @@ También se aplican retroalimentación y prevención de errores mediante validac
 Mejora incorporada: se añadieron mensajes que identifican los campos obligatorios incompletos y una pantalla final con el código y el resumen del animal registrado.
 
 Repositorio GitHub: https://github.com/HumbertoRodriguez2007/Estudio-de-caso-prototipo-Albergue
-Página publicada GitHub Pages: [PEGAR ENLACE]
+Página publicada GitHub Pages: https://humbertorodriguez2007.github.io/Estudio-de-caso-prototipo-Albergue/
