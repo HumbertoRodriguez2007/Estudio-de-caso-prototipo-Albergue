@@ -1,0 +1,22 @@
+EVIDENCIAS DE APRENDIZAJE — HUELLITAS
+Sistema: Prototipo de gestión de ingresos de perros y gatos para un albergue.
+
+Usuario: administrador o encargado de recepción del albergue.
+Tarea: registrar el ingreso de un perro o gato y verificar que la información quedó guardada.
+
+Tres principios de HCI aplicados:
+1. Ajuste entre persona, tarea y computadora: la interfaz está pensada para el encargado y organiza los datos que necesita al recibir un animal.
+2. Usabilidad: presenta una navegación sencilla y una secuencia de tres pantallas: inicio, formulario y confirmación.
+3. Accesibilidad: incorpora etiquetas visibles, textos legibles, contraste y navegación mediante teclado.
+
+También se aplican retroalimentación y prevención de errores mediante validaciones, mensajes claros y una confirmación final.
+
+Mejora incorporada: se añadieron mensajes que identifican los campos obligatorios incompletos y una pantalla final con el código y el resumen del animal registrado.
+
+Repositorio GitHub: [PEGAR ENLACE]
+Página publicada GitHub Pages: [PEGAR ENLACE]
+
+Prueba con otro grupo:
+Observación 1: [COMPLETAR DESPUÉS DE LA PRUEBA]
+Observación 2: [COMPLETAR DESPUÉS DE LA PRUEBA]
+Cambio realizado después de la prueba: [DESCRIBIR Y GUARDAR CON UN COMMIT]
